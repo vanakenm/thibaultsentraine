@@ -1,0 +1,403 @@
+/* A squared exercise book: every size is a multiple of one square (--sq). */
+:root {
+  --sq: min(2.25rem, calc(100vw / 14));
+  --paper: #ffffff;
+  --grid: #d3e2f6;
+  --pencil: #2c3140;
+  --ink: #1f3fa8;
+  --margin: #ee6a74;
+  --right: #14783f;
+  --wrong: #c4242f;
+
+  font-family: 'Andika', sans-serif;
+  font-size: 100%;
+  line-height: var(--sq);
+  color: var(--pencil);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+p,
+ol,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
+body {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: var(--sq) var(--sq);
+}
+
+main {
+  position: relative;
+  min-height: 100vh;
+  padding: calc(2 * var(--sq)) 0 calc(2 * var(--sq)) calc(2 * var(--sq));
+}
+
+/* The red margin line */
+main::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 calc(2 * var(--sq));
+  width: 2px;
+  margin-left: -1px;
+  background: var(--margin);
+}
+
+h1 {
+  font-family: 'Playwrite BE WAL', cursive;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+a {
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.button {
+  display: inline-block;
+  height: calc(2 * var(--sq));
+  padding: 0 var(--sq);
+  border: 0;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--paper);
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: calc(2 * var(--sq));
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #162f82;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Home */
+
+.home {
+  padding-top: calc(5 * var(--sq));
+  padding-left: calc(3 * var(--sq));
+}
+
+.home h1 {
+  font-size: clamp(1.5rem, 7vw, 4.5rem);
+  line-height: calc(4 * var(--sq));
+  white-space: nowrap;
+}
+
+.home nav {
+  margin-top: var(--sq);
+}
+
+.home nav li {
+  display: grid;
+  justify-items: start;
+}
+
+.totals {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.home nav a {
+  font-family: 'Playwrite BE WAL', cursive;
+  font-size: min(4.6vw, 1.75rem);
+  line-height: calc(2 * var(--sq));
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+
+.home nav a:hover {
+  text-decoration-thickness: 4px;
+}
+
+/* A note to the parents, glued in the exercise book */
+.notice {
+  width: calc(100vw - 4 * var(--sq));
+  max-width: calc(16 * var(--sq));
+  margin-top: calc(2 * var(--sq));
+  padding: calc(0.5 * var(--sq)) var(--sq);
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Playwrite BE WAL', cursive;
+}
+
+.notice h2 {
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: calc(1.5 * var(--sq));
+}
+
+.notice p {
+  font-size: 0.9375rem;
+  line-height: 2.1;
+}
+
+.notice .signature {
+  margin-top: calc(0.5 * var(--sq));
+  text-align: right;
+}
+
+/* Exercise */
+
+.exercise > * {
+  margin-left: var(--sq);
+}
+
+.exercise > form {
+  margin-left: 0;
+}
+
+.back {
+  display: inline-block;
+}
+
+.exercise h1 {
+  font-size: clamp(1.25rem, 5vw, 2rem);
+  line-height: calc(3 * var(--sq));
+}
+
+.calculations {
+  display: grid;
+  grid-auto-rows: calc(2 * var(--sq));
+}
+
+.calculation {
+  position: relative;
+  display: flex;
+  height: var(--sq);
+  font-size: calc(0.72 * var(--sq));
+}
+
+.calculation label {
+  display: flex;
+  cursor: text;
+}
+
+/* Bigger touch target than the single square row */
+.calculation label::after {
+  content: '';
+  position: absolute;
+  inset: calc(-0.4 * var(--sq)) auto calc(-0.4 * var(--sq)) 0;
+  width: calc(9 * var(--sq));
+}
+
+.cells {
+  display: flex;
+}
+
+.terms {
+  justify-content: flex-end;
+  /* Calculation and answer always take 9 squares together */
+  width: calc((9 - var(--answer-length)) * var(--sq));
+}
+
+.cells > span:not(.sr-only) {
+  width: var(--sq);
+  text-align: center;
+}
+
+/* Corrections go in the margin, where a teacher writes them */
+.mark {
+  position: absolute;
+  right: 100%;
+  width: var(--sq);
+  text-align: center;
+  font-size: calc(0.72 * var(--sq));
+  font-weight: 700;
+}
+
+.answer {
+  position: relative;
+  z-index: 1;
+  overflow: clip;
+  height: calc(var(--sq) + 1px);
+  background: var(--paper);
+  box-shadow: inset 0 0 0 2px var(--ink);
+  border-radius: 3px;
+}
+
+.answer:focus-within {
+  box-shadow:
+    inset 0 0 0 2px var(--ink),
+    0 0 0 3px #a9c1f5;
+}
+
+.answer input {
+  display: block;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+}
+
+.digits {
+  width: calc(var(--answer-length) * var(--sq));
+}
+
+/* Letter spacing puts one digit in each square. The field is wider than its
+   frame so the last digit never makes it scroll. */
+.digits input {
+  width: calc((var(--answer-length) + 0.6) * var(--sq));
+  padding: 0 0 0 calc((var(--sq) - 1ch) / 2);
+  letter-spacing: calc(var(--sq) - 1ch);
+}
+
+.correct .mark {
+  color: var(--right);
+}
+
+.correct .answer {
+  box-shadow: inset 0 0 0 2px var(--right);
+}
+
+.correct input {
+  color: var(--right);
+}
+
+.wrong .mark {
+  color: var(--wrong);
+}
+
+.wrong .answer {
+  box-shadow: inset 0 0 0 2px var(--wrong);
+}
+
+.wrong input {
+  color: var(--wrong);
+  text-decoration: line-through 2px;
+}
+
+.correction {
+  color: var(--right);
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--sq);
+  margin-left: var(--sq);
+}
+
+.score {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: calc(2 * var(--sq));
+  white-space: nowrap;
+}
+
+.history {
+  margin-top: calc(2 * var(--sq));
+}
+
+.history h2 {
+  font-size: 1.125rem;
+}
+
+/* Sentences */
+
+.instruction {
+  margin-bottom: var(--sq);
+  padding-right: var(--sq);
+}
+
+.sentences {
+  display: grid;
+  font-size: 1.125rem;
+}
+
+/* Text can wrap: lines are one square high, so it stays on the grid */
+.sentence {
+  position: relative;
+  padding: 0 calc(0.5 * var(--sq)) var(--sq) var(--sq);
+}
+
+.subject {
+  font-weight: 700;
+  text-decoration: underline 2px var(--ink);
+  text-underline-offset: 4px;
+}
+
+.word {
+  display: inline-block;
+  width: calc(3 * var(--sq));
+  height: var(--sq);
+  vertical-align: top;
+}
+
+.word input {
+  width: 100%;
+  padding: 0 0.4em;
+}
+
+/* Totals line up in a column next to the links */
+@media (min-width: 40rem) {
+  .home nav ul {
+    display: grid;
+    grid-template-columns: max-content max-content;
+    column-gap: var(--sq);
+  }
+
+  .home nav li {
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+  }
+
+  .totals {
+    line-height: calc(2 * var(--sq));
+  }
+}
+
+/* Two columns once 28 squares fit */
+@media (min-width: 64rem) {
+  .calculations {
+    grid-template-rows: repeat(5, calc(2 * var(--sq)));
+    grid-auto-flow: column;
+    grid-auto-columns: calc(14 * var(--sq));
+  }
+
+  .sentences {
+    grid-template-rows: repeat(5, auto);
+    grid-auto-flow: column;
+    grid-auto-columns: calc(14 * var(--sq));
+  }
+}
