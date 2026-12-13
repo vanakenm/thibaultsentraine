@@ -144,31 +144,49 @@ a {
   text-decoration-thickness: 4px;
 }
 
-/* A note to the parents, glued in the exercise book */
+/* A note to the parents: an old exercise book label, stuck slightly askew.
+   label.svg draws the paper, its notched corners and the double frame. */
 .notice {
+  --line: 2rem;
+
   width: calc(100vw - 4 * var(--sq));
   max-width: calc(16 * var(--sq));
   margin-top: calc(2 * var(--sq));
-  padding: calc(0.5 * var(--sq)) var(--sq);
-  border: 2px solid var(--ink);
-  background: var(--paper);
+  padding: 1.25rem 1.75rem 1.75rem;
+  position: relative;
   color: var(--ink);
   font-family: 'Playwrite BE WAL', cursive;
+  transform: rotate(-1.5deg);
+}
+
+/* The paper is a separate layer so that its shadow filter doesn't blur the text */
+.notice::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 0 solid transparent;
+  border-image: url('./label.svg') 28 fill / 28px stretch;
+  filter: drop-shadow(0 1px 1px rgb(44 49 64 / 0.3)) drop-shadow(0 3px 5px rgb(44 49 64 / 0.18));
 }
 
 .notice h2 {
+  margin-bottom: 0.25rem;
   font-size: 1.25rem;
   font-weight: 400;
-  line-height: calc(1.5 * var(--sq));
+  line-height: 2.5rem;
+  text-align: center;
 }
 
+/* Dotted lines to write on, just under the text */
 .notice p {
+  background-image: radial-gradient(circle at 50% 1.5rem, #a08a5c 0.8px, transparent 1.2px);
+  background-size: 5px var(--line);
   font-size: 0.9375rem;
-  line-height: 2.1;
+  line-height: var(--line);
 }
 
 .notice .signature {
-  margin-top: calc(0.5 * var(--sq));
   text-align: right;
 }
 
