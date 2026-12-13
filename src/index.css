@@ -122,19 +122,46 @@ a {
   margin-top: var(--sq);
 }
 
-.home nav li {
+.home nav ul {
   display: grid;
-  justify-items: start;
+  grid-template-columns: max-content max-content;
+  column-gap: min(1rem, 3vw);
 }
 
-.totals {
-  font-size: 1.25rem;
-  font-weight: 700;
+/* Scores line up in a column next to the links */
+.home nav li {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+}
+
+/* Digits are tall in this typeface: about one and a half times the font size */
+.fraction {
+  display: inline-grid;
+  justify-items: center;
+  justify-self: center;
+  color: var(--ink);
+  font-family: 'Playwrite BE WAL', cursive;
+  font-size: min(1.0625rem, 3.3vw);
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+.fraction > :first-child {
+  justify-self: stretch;
+  padding: 0 0.3em;
+  border-bottom: 2px solid;
+  text-align: center;
+}
+
+.fraction > :nth-child(2) {
+  padding-top: 0.3em;
 }
 
 .home nav a {
   font-family: 'Playwrite BE WAL', cursive;
-  font-size: min(4.6vw, 1.75rem);
+  font-size: min(4.3vw, 1.75rem);
   line-height: calc(2 * var(--sq));
   text-decoration-thickness: 2px;
   text-underline-offset: 0.35em;
@@ -336,11 +363,8 @@ a {
   margin-left: var(--sq);
 }
 
-.score {
-  font-size: 1.5rem;
-  font-weight: 700;
-  line-height: calc(2 * var(--sq));
-  white-space: nowrap;
+.score .fraction {
+  font-size: 1.25rem;
 }
 
 .history {
@@ -385,24 +409,6 @@ a {
 .word input {
   width: 100%;
   padding: 0 0.4em;
-}
-
-/* Totals line up in a column next to the links */
-@media (min-width: 40rem) {
-  .home nav ul {
-    display: grid;
-    grid-template-columns: max-content max-content;
-    column-gap: var(--sq);
-  }
-
-  .home nav li {
-    grid-column: 1 / -1;
-    grid-template-columns: subgrid;
-  }
-
-  .totals {
-    line-height: calc(2 * var(--sq));
-  }
 }
 
 /* Two columns once 28 squares fit */

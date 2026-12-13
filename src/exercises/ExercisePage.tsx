@@ -7,6 +7,7 @@ import {
 } from 'react'
 import { load, save } from '../storage'
 import { loadResults, saveResults } from './results'
+import { Score } from './Score'
 
 const RESULTS_SHOWN = 5
 
@@ -138,7 +139,7 @@ export function ExercisePage<Q extends { answer: string }>({
             </button>
           )}
           <p className="score" role="status">
-            {checked && `${score} sur ${questions.length}`}
+            {checked && <Score correct={score} total={questions.length} />}
           </p>
         </div>
       </form>

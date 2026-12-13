@@ -1,6 +1,7 @@
 import { useSyncExternalStore, type ReactNode } from 'react'
 import { CalculationPage } from './exercises/calculation/CalculationPage'
 import { division, multiplication } from './exercises/calculation/calculation'
+import { Score } from './exercises/Score'
 import { getTotals, loadResults } from './exercises/results'
 import { PronounsPage } from './exercises/pronouns/PronounsPage'
 
@@ -62,14 +63,5 @@ export default function App() {
 function Totals({ exerciseId }: { exerciseId: string }) {
   const { correct, total } = getTotals(loadResults(exerciseId))
   if (total === 0) return null
-  return (
-    <span className="totals">
-      <span aria-hidden="true">
-        {correct}/{total}
-      </span>
-      <span className="sr-only">
-        {correct} réponses justes sur {total}
-      </span>
-    </span>
-  )
+  return <Score correct={correct} total={total} />
 }
